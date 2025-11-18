@@ -1,0 +1,14 @@
+<div id="div1">
+    <h1 id="titulo">Bienvenido</h1>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        @for (cubo of cubos; track cubo) {
+        <div class="card" style="flex-grow: 1; max-width: 150px">
+            <img src="{{cubo.imagen}}" class="card-img-top" alt="..." />
+            <div class="card-body">
+                <h5 class="card-title">{{ cubo.nombre }}</h5>
+                <p class="card-text">{{ cubo.marca }} {{ cubo.modelo }}</p>
+            </div>
+        </div>
+        }
+    </div>
+</div>

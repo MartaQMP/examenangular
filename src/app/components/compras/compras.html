@@ -1,0 +1,21 @@
+<div id="div1">
+    <h1 id="titulo">Mis Compras</h1>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID Compra</th>
+                <th>ID Cubo</th>
+                <th>Fecha Pedido</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (compra of compras; track compra) {
+            <tr>
+                <td>{{ compra.idPedido }}</td>
+                <td>{{ compra.idCubo }}</td>
+                <td>{{ compra.fechaPedido }}</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

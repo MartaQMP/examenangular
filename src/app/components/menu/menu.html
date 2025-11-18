@@ -1,0 +1,96 @@
+<div>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <img src="../../../../favicon.ico" style="width: 75px" />
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNavDropdown"
+                aria-controls="navbarNavDropdown"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a [routerLink]="['/']" class="nav-link active" aria-current="page"
+                            >Cubos</a
+                        >
+                    </li>
+                    <li class="nav-item dropdown">
+                        <p
+                            class="nav-link dropdown-toggle"
+                            role="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                        >
+                            Marcas
+                        </p>
+                        <ul class="dropdown-menu">
+                            @for(marca of marcas; track marca){
+                            <li>
+                                <a [routerLink]="['/marca/' + marca]" class="dropdown-item">{{
+                                    marca
+                                }}</a>
+                            </li>
+                            }
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <p
+                            class="nav-link dropdown-toggle"
+                            role="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                        >
+                            Seguridad
+                        </p>
+                        <ul class="dropdown-menu">
+                            @if (!token) {
+                            <li v-if="!token" class="nav-item">
+                                <a [routerLink]="['/login']" class="dropdown-item"
+                                    >Iniciar Sesion</a
+                                >
+                            </li>
+                            } @else{
+                            <li v-else class="nav-item">
+                                <button (click)="cerrarSesion()" class="dropdown-item">
+                                    Cerrar Sesion
+                                </button>
+                            </li>
+                            }
+                        </ul>
+                    </li>
+                    @if (token) {
+                    <li class="nav-item dropdown">
+                        <p
+                            class="nav-link dropdown-toggle"
+                            role="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                        >
+                            Usuario
+                        </p>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a [routerLink]="['/perfil']" class="dropdown-item">Perfil</a>
+                            </li>
+                            <li>
+                                <a [routerLink]="['/compras']" class="dropdown-item">Mis compras</a>
+                            </li>
+                            <li>
+                                <a [routerLink]="['/realizarcompra']" class="dropdown-item"
+                                    >Realizar Compra</a
+                                >
+                            </li>
+                        </ul>
+                    </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+</div>

@@ -1,0 +1,14 @@
+<div id="div1">
+    <h1 id="titulo">Realizar Compra</h1>
+    <form #form="ngForm">
+        <select class="form-select" name="cuboElegido" #cuboElegido>
+            @for (cubo of cubos; track cubo) {
+            <option value="{{cubo.idCubo}}">{{ cubo.nombre }}</option>
+            }
+        </select>
+        <br />
+        <button (click)="hacerCompra()" style="width: 100%" class="btn btn-success">
+            Comprar Cubo
+        </button>
+    </form>
+</div>

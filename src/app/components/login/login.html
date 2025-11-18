@@ -1,0 +1,12 @@
+<div id="div1">
+    <form #form="ngForm">
+        <label class="form-label">Email:</label>
+        <input class="form-control" type="text" name="email" #email />
+        <label class="form-label">Password:</label>
+        <input class="form-control" type="text" name="password" #password />
+        <br />
+        <button (click)="generarToken()" class="btn btn-secondary" style="margin-right: 5%">
+            Inicio Sesion
+        </button>
+    </form>
+</div>

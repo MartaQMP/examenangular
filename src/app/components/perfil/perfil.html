@@ -1,0 +1,22 @@
+<div id="div1">
+    <h1 id="titulo">Perfil</h1>
+    @if (perfil) {
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID Usuario</th>
+                <th>Nombre</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ perfil.idUsuario }}</td>
+                <td>{{ perfil.nombre }}</td>
+                <td>{{ perfil.email }}</td>
+            </tr>
+        </tbody>
+    </table>
+    }
+    <a [routerLink]="['/compras']" class="btn btn-warning">Mostrar Compras</a>
+</div>
